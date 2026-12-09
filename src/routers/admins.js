@@ -1,11 +1,8 @@
-import { Router } from "express";
-import adminController from "../controllers/admins.js";
+import { createRouter } from "../core/base.router.js";
+import controller from "../controllers/admins.js";
 
-const router = Router();
-
-router.get("/", adminController.getAll);
-router.get("/:id", adminController.getOne);
-router.post("/", adminController.create);
-router.delete("/:id", adminController.remove);
-
-export default router;
+export default createRouter(controller, {
+  fullname: { type: "string", required: true, min: 3, max: 100 },
+  phone: { type: "phone", required: true },
+  password: { type: "password", required: true },
+});

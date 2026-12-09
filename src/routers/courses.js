@@ -1,12 +1,10 @@
-import { Router } from "express";
-import courseController from "../controllers/courses.js";
+import { createRouter } from "../core/base.router.js";
+import controller from "../controllers/courses.js";
 
-const router = Router();
-
-router.get("/", courseController.getAll);
-router.get("/:id", courseController.getOne);
-router.post("/", courseController.create);
-router.delete("/:id", courseController.remove);
-router.put("/:id", courseController.update);
-
-export default router;
+export default createRouter(controller, {
+  name: { type: "string", required: true, min: 2, max: 150 },
+  description: { type: "string", max: 2000 },
+  price: { type: "number", required: true, min: 0 },
+  category_id: { type: "int", required: true },
+  teacher_id: { type: "int", required: true },
+});

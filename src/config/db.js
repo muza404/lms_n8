@@ -1,18 +1,12 @@
-import { configDotenv } from "dotenv";
-import { Pool } from "pg";
-configDotenv()
+import pg from "pg";
+import "dotenv/config";
 
-const pool = new Pool({
-    host:process.env.DB_HOST,
-    port:process.env.DB_PORT,
-    user:process.env.DB_USER,
-    database:process.env.DB_NAME,
-    password:process.env.DB_PASSWORD,
-})
+const pool = new pg.Pool({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+});
 
-pool
-  .query("SELECT current_database() AS db")
-  .then((r) => console.log("Ulangan baza:", r.rows[0].db))
-  .catch((e) => console.log("Ulanish xatosi:", e.message));
-
-export default pool
+export default pool;
